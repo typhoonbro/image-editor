@@ -2,14 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import * as paper from "paper";
 
 export const useMouthContour = (xOffset, yOffset) => {
-  // 1. Recupere os pontos da boca do localStorage uma única vez
   const initialMouthPoints =
     JSON.parse(localStorage.getItem("facialPoints") || "{}").mouthPoints || [];
   const [localMouthPoints, setLocalMouthPoints] = useState(initialMouthPoints);
-  const contourRef = useRef(null); // referência para a linha do contorno
+  const contourRef = useRef(null); 
 
   useEffect(() => {
-    // Se houver uma linha de contorno anterior, remova-a
     if (contourRef.current) {
       contourRef.current.remove();
     }
@@ -19,7 +17,6 @@ export const useMouthContour = (xOffset, yOffset) => {
         return [point[0] + xOffset, point[1] + yOffset];
       });
 
-      // Criando a linha de contorno
       contourRef.current = new paper.Path({
         segments: transformedPoints,
         closed: true,
@@ -30,12 +27,11 @@ export const useMouthContour = (xOffset, yOffset) => {
     }
 
     return () => {
-      // Limpa a linha quando o componente desmonta
       if (contourRef.current) {
         contourRef.current.remove();
       }
     };
-  }, [xOffset, yOffset, localMouthPoints]); // Adicionei localMouthPoints de volta às dependências
+  }, [xOffset, yOffset, localMouthPoints]); 
 
   return contourRef;
 };

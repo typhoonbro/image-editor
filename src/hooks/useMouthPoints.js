@@ -7,11 +7,10 @@ export const useMouthPoints = (
   yOffset,
   setLocalMouthPoints
 ) => {
-  const circlesRef = useRef([]); // para manter os círculos existentes
-  const contourRef = useRef(null); // referência para a linha do contorno
+  const circlesRef = useRef([]); 
+  const contourRef = useRef(null);
 
   useEffect(() => {
-    // Remove círculos antigos e linha de contorno se existirem
     circlesRef.current.forEach((circle) => circle.remove());
     circlesRef.current = [];
     if (contourRef.current) {
@@ -23,8 +22,7 @@ export const useMouthPoints = (
         return [point[0] + xOffset, point[1] + yOffset];
       });
 
-      // Criando os círculos
-      transformedPoints.forEach((point, index) => {
+        transformedPoints.forEach((point, index) => {
         const circle = new paper.Path.Circle({
           center: point,
           radius: 5,
@@ -45,10 +43,9 @@ export const useMouthPoints = (
           setLocalMouthPoints(newPoints);
         };
 
-        circlesRef.current.push(circle); // adiciona o círculo à referência
+        circlesRef.current.push(circle); 
       });
 
-      // Criando a linha de contorno
       contourRef.current = new paper.Path({
         segments: transformedPoints,
         closed: true,
@@ -60,7 +57,6 @@ export const useMouthPoints = (
     }
 
     return () => {
-      // Limpa todos os círculos e a linha quando o componente desmonta
       circlesRef.current.forEach((circle) => circle.remove());
       if (contourRef.current) {
         contourRef.current.remove();

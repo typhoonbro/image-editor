@@ -5,14 +5,10 @@ export function resizeImage(
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = function () {
-      // Obtenha a proporção da imagem original
       const originalWidth = img.width;
       const originalHeight = img.height;
       const originalRatio = originalWidth / originalHeight;
-
-      // Calcule o targetHeight mantendo a proporção
       const targetHeight = targetWidth / originalRatio;
-
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       canvas.width = targetWidth;

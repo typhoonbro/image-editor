@@ -3,7 +3,7 @@ import * as paper from "paper";
 import MovableCanvas from "../MovableCanvas";
 import ZoomableCanvas from "../ZoomableCanvas";
 
-// Função para transformar a imagem
+
 function transformImage(raster, transformation) {
   const { translateX, translateY, scale, rotation } = transformation;
 

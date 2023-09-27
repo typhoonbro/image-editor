@@ -14,22 +14,19 @@ const useMouthMask = (localMouthPoints, xOffset, yOffset, width, height) => {
         return [point[0] + xOffset, point[1] + yOffset];
       });
 
-      // Crie um Path para a boca usando os pontos transformados
-      const mouthPath = new paper.Path({
+        const mouthPath = new paper.Path({
         segments: transformedPoints,
         closed: true,
       });
 
-      // Crie um retângulo que cobre todo o canvas
-      const entireCanvas = new paper.Path.Rectangle(
+        const entireCanvas = new paper.Path.Rectangle(
         xOffset,
         yOffset,
         width,
         height
       );
-      // Combine o retângulo com o Path da boca para criar um "buraco" onde a boca está
       const mask = entireCanvas.subtract(mouthPath);
-      mask.fillColor = new paper.Color(0.5, 0.5, 0.5, 0.8); // Isso desaturará tudo, exceto a boca
+      mask.fillColor = new paper.Color(0.5, 0.5, 0.5, 0.8);
 
       maskRef.current = mask;
     }

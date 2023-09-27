@@ -19,7 +19,6 @@ const ZoomableCanvas = ({ canvasRef }) => {
             zoom = 5 / view.zoom;
           }
 
-          // Sempre use o centro do canvas como ponto de referência para o zoom.
           const viewPoint = view.center;
 
           view.zoom *= zoom;

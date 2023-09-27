@@ -8,11 +8,11 @@ function createWindow() {
     height: 600,
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false, // Adicione isso se estiver usando versões mais recentes do Electron
+      contextIsolation: false, 
     },
   });
 
-  // Especifique o caminho para o index.html da pasta build
+  
   mainWindow.loadURL(`file://${__dirname}/build/index.html`);
 
   mainWindow.on("closed", () => {

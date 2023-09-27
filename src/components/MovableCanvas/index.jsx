@@ -48,7 +48,7 @@ function MovableCanvas({ canvasRef, children }) {
     };
   }, [canvasRef, dragging, lastPosition]);
 
-  return <>{children}</>; // Renderiza as crianças
+  return <>{children}</>; 
 }
 
 export default MovableCanvas;

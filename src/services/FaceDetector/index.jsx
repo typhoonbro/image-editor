@@ -14,16 +14,12 @@ function ImageWithContours({ imageUrl }) {
 
     const canvas = canvasRef.current;
     Paper.setup(canvas);
-
-    // Atualiza o tamanho do canvas para corresponder ao tamanho natural da imagem
     canvas.width = image.width;
     canvas.height = image.height;
 
-    // Carrega a imagem no canvas do paper.js
     const raster = new Paper.Raster(image);
     raster.position = new Paper.Point(image.width, image.height);
 
-    // Desenha o contorno da boca
     const path = new Paper.Path({
       segments: mouthPoints,
       closed: true,

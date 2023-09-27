@@ -11,7 +11,6 @@ export const useEyePoints = (
   const linesRef = useRef([]);
 
   useEffect(() => {
-    // Limpa os círculos e linhas anteriores
     circlesRef.current.forEach((circle) => circle.remove());
     linesRef.current.forEach((line) => line.remove());
     circlesRef.current = [];
@@ -19,7 +18,6 @@ export const useEyePoints = (
 
     if (localEyePoints && localEyePoints.length) {
       localEyePoints.forEach((point, index) => {
-        // Se o ponto é o primeiro ou o segundo, ajustamos o yOffset
         const adjustedYOffset =
           index === 0 || index === 1 ? yOffset - 100 : yOffset;
 
@@ -29,7 +27,6 @@ export const useEyePoints = (
           fillColor: "green",
         });
 
-        // Criar uma linha vertical que atravesse o círculo
         const verticalLine = new paper.Path.Line({
           from: [circle.position.x, 0],
           to: [circle.position.x, window.innerHeight],
@@ -39,10 +36,8 @@ export const useEyePoints = (
         linesRef.current.push(verticalLine);
 
         circle.onMouseDrag = function (event) {
-          // Altera o movimento para ser apenas horizontal
           this.position.x += event.delta.x;
 
-          // Move a linha vertical correspondente
           linesRef.current[index].position.x += event.delta.x;
         };
 
