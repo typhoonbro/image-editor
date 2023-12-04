@@ -1,12 +1,7 @@
 import { useEffect, useRef } from "react";
 import * as paper from "paper";
 
-export const useEyePoints = (
-  localEyePoints,
-  xOffset,
-  yOffset,
-  setLocalEyePoints
-) => {
+export const useEyePoints = (eyePoints, xOffset, yOffset, setGlobalPatient) => {
   const circlesRef = useRef([]);
   const linesRef = useRef([]);
 
@@ -16,8 +11,8 @@ export const useEyePoints = (
     circlesRef.current = [];
     linesRef.current = [];
 
-    if (localEyePoints && localEyePoints.length) {
-      localEyePoints.forEach((point, index) => {
+    if (eyePoints) {
+      eyePoints.forEach((point, index) => {
         const adjustedYOffset =
           index === 0 || index === 1 ? yOffset - 100 : yOffset;
 
@@ -37,8 +32,6 @@ export const useEyePoints = (
 
         circle.onMouseDrag = function (event) {
           this.position.x += event.delta.x;
-
-          linesRef.current[index].position.x += event.delta.x;
         };
 
         circle.onMouseUp = function (event) {
@@ -46,13 +39,19 @@ export const useEyePoints = (
             this.position.x - xOffset,
             this.position.y - adjustedYOffset,
           ];
-          const newPoints = [...localEyePoints];
+          const newPoints = [...eyePoints];
           newPoints[index] = newPosition;
-          setLocalEyePoints(newPoints);
+          setGlobalPatient((prevPatient) => ({
+            ...prevPatient,
+            facialPoints: {
+              ...prevPatient.facialPoints,
+              eyePoints: newPoints,
+            },
+          }));
         };
 
         circlesRef.current.push(circle);
       });
     }
-  }, [localEyePoints, xOffset, yOffset, setLocalEyePoints]);
+  }, [eyePoints, xOffset, yOffset]);
 };

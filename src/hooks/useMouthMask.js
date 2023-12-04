@@ -14,12 +14,12 @@ const useMouthMask = (localMouthPoints, xOffset, yOffset, width, height) => {
         return [point[0] + xOffset, point[1] + yOffset];
       });
 
-        const mouthPath = new paper.Path({
+      const mouthPath = new paper.Path({
         segments: transformedPoints,
         closed: true,
       });
 
-        const entireCanvas = new paper.Path.Rectangle(
+      const entireCanvas = new paper.Path.Rectangle(
         xOffset,
         yOffset,
         width,

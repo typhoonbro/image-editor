@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 import * as paper from "paper";
 
 export const useMouthPoints = (
-  localMouthPoints,
+  globalPatient,
   xOffset,
   yOffset,
-  setLocalMouthPoints
+  setGlobalPatient
 ) => {
-  const circlesRef = useRef([]); 
+  const circlesRef = useRef([]);
   const contourRef = useRef(null);
 
   useEffect(() => {
@@ -17,44 +17,49 @@ export const useMouthPoints = (
       contourRef.current.remove();
     }
 
-    if (localMouthPoints && localMouthPoints.length) {
-      const transformedPoints = localMouthPoints.map((point) => {
+    const transformedPoints = globalPatient.facialPoints.mouthPoints.map(
+      (point) => {
         return [point[0] + xOffset, point[1] + yOffset];
+      }
+    );
+
+    transformedPoints.forEach((point, index) => {
+      const circle = new paper.Path.Circle({
+        center: point,
+        radius: 5,
+        fillColor: "yellow",
       });
 
-        transformedPoints.forEach((point, index) => {
-        const circle = new paper.Path.Circle({
-          center: point,
-          radius: 5,
-          fillColor: "yellow",
-        });
+      circle.onMouseDrag = function (event) {
+        this.position = this.position.add(event.delta);
+      };
 
-        circle.onMouseDrag = function (event) {
-          this.position = this.position.add(event.delta);
-        };
+      circle.onMouseUp = function (event) {
+        const newPosition = [
+          this.position.x - xOffset,
+          this.position.y - yOffset,
+        ];
+        const newPoints = [...globalPatient.facialPoints.mouthPoints];
+        newPoints[index] = newPosition;
+        setGlobalPatient((prevPatient) => ({
+          ...prevPatient,
+          facialPoints: {
+            ...prevPatient.facialPoints,
+            mouthPoints: newPoints,
+          },
+        }));
+      };
 
-        circle.onMouseUp = function (event) {
-          const newPosition = [
-            this.position.x - xOffset,
-            this.position.y - yOffset,
-          ];
-          const newPoints = [...localMouthPoints];
-          newPoints[index] = newPosition;
-          setLocalMouthPoints(newPoints);
-        };
+      circlesRef.current.push(circle);
+    });
 
-        circlesRef.current.push(circle); 
-      });
-
-      contourRef.current = new paper.Path({
-        segments: transformedPoints,
-        closed: true,
-        strokeColor: new paper.Color(135 / 255, 255 / 255, 226 / 255, 1),
-        strokeWidth: 2,
-        dashArray: [10, 4],
-      });
-
-    }
+    contourRef.current = new paper.Path({
+      segments: transformedPoints,
+      closed: true,
+      strokeColor: new paper.Color(135 / 255, 255 / 255, 226 / 255, 1),
+      strokeWidth: 2,
+      dashArray: [10, 4],
+    });
 
     return () => {
       circlesRef.current.forEach((circle) => circle.remove());
@@ -62,5 +67,5 @@ export const useMouthPoints = (
         contourRef.current.remove();
       }
     };
-  }, [localMouthPoints, xOffset, yOffset, setLocalMouthPoints]);
+  }, [globalPatient.facialPoints, xOffset, yOffset]);
 };
