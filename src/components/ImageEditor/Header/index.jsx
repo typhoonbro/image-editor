@@ -1,8 +1,6 @@
 import React from "react";
-// style
 import { AppBar, Toolbar } from "@mui/material";
 import "./style.css";
-// icons
 import { Logo_SSAA, Export, Checked } from "../../../static";
 import { useNavigate } from "react-router-dom";
 
