@@ -1,0 +1,57 @@
+.toolbar-header {
+  display: "flex";
+  justify-content: space-between;
+  height: 68px;
+  min-width: 100vh;
+  padding: 13px;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.infos {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 25px;
+}
+.infos > img {
+  max-width: 300px;
+}
+.infos > h5 {
+  font-size: 1rem;
+}
+
+.line-detail {
+  width: 1px;
+  height: 40px;
+  background: white;
+}
+
+.new-patient {
+  background: transparent;
+  color: #FFF187;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+}
+.feature-button {
+  width: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.4;
+}
+.buttons > button > img {
+  width: 100%;
+}
+.active {
+  opacity: 1;
+}

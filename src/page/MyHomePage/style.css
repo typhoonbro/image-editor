@@ -1,0 +1,14 @@
+.container {
+  display: flex;
+  align-items: center;
+  padding-top: 70px;
+  background: linear-gradient(180deg, #16191E 0%, #1A1B1A 51.7%, #101010 100%);
+  min-height: 100vh;
+}
+
+.add-message {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFF187;
+  margin: auto;
+}
