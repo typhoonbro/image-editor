@@ -11,7 +11,7 @@ const Header = ({ props }) => {
   const handleNextPage = async () => {
     try {
       await saveImage();
-      navigate("/mypage");
+      navigate("/face-editor");
     } catch (error) {
       console.error("Erro ao salvar a imagem:", error);
     }

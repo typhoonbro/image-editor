@@ -21,7 +21,7 @@ const Header = ({ props }) => {
 
   const nextpage = () => {
     if (globalPatient.docs?.faceImage && globalPatient.docs?.mounthImage) {
-      navigate("/ImageEditor");
+      navigate("/image-editor");
     }
   };
 
