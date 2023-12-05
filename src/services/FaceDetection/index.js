@@ -2,33 +2,13 @@ import { useState, useEffect } from "react";
 import * as faceapi from "face-api.js";
 import { loadModels } from "./../../utils/modelLoader";
 import { interpolatePoints } from "./../../utils/interpolatePoints";
-import { useGlobalFaceImage } from "../../context/faceImage";
+import { useGlobalPatient } from "../../context/patients";
 
 function useFaceDetection() {
-  const [globalFaceImage, setGlobalFaceImage] = useGlobalFaceImage(); 
-  const [modelsLoaded, setModelsLoaded] = useState(false); 
+  const [globalPatient, setGlobalPatient] = useGlobalPatient();
+  const [modelsLoaded, setModelsLoaded] = useState(false);
   const [stageDimensions, setStageDimensions] = useState({});
-  const [mouthPoints, setMouthPoints] = useState([]); 
-  const [eyePoints, setEyePoints] = useState([]);
-  const [eyeCenterPoints, setEyeCenterPoints] = useState([]);
   const [processingComplete, setProcessingComplete] = useState(false);
-  const [facialPoints, setFacialPoints] = useState({
-    mouthPoints: [],
-    eyePoints: [],
-    eyeCenterPoints: [],
-  });
-
-
-  useEffect(() => {
-    const facialPoints = {
-      mouthPoints,
-      eyePoints,
-      eyeCenterPoints,
-    };
-
-    localStorage.setItem("facialPoints", JSON.stringify(facialPoints));
-  }, [mouthPoints, eyePoints, eyeCenterPoints]);
-
 
   useEffect(() => {
     async function initModels() {
@@ -40,22 +20,35 @@ function useFaceDetection() {
       }
     }
 
-    initModels(); 
+    initModels();
   }, []);
 
   useEffect(() => {
-    if (!modelsLoaded || !globalFaceImage) return;
+    if (!modelsLoaded || !globalPatient.docs?.faceImage) return;
+
+    // if (
+    //   globalPatient.facialPoints &&
+    //   globalPatient.facialPoints.mouthPoints &&
+    //   globalPatient.facialPoints.mouthPoints.length > 0 &&
+    //   globalPatient.facialPoints.eyePoints &&
+    //   globalPatient.facialPoints.eyePoints.length > 0 &&
+    //   globalPatient.facialPoints.eyeCenterPoints &&
+    //   globalPatient.facialPoints.eyeCenterPoints.length > 0
+    // ) {
+    //   setProcessingComplete(true);
+    //   return;
+    // }
 
     setStageDimensions({
-      width: globalFaceImage.naturalWidth,
-      height: globalFaceImage.naturalHeight,
+      width: globalPatient.docs.faceImage.naturalWidth,
+      height: globalPatient.docs.faceImage.naturalHeight,
     });
 
     async function detectFaces() {
       const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.5 });
 
       const image = new Image();
-      image.src = globalFaceImage;
+      image.src = globalPatient.docs.faceImage;
 
       image.onload = async () => {
         const detections = await faceapi
@@ -71,7 +64,6 @@ function useFaceDetection() {
           const leftEye = [leftEyeInnerPoint._x, leftEyeInnerPoint._y];
           const rightEye = [rightEyeInnerPoint._x, rightEyeInnerPoint._y];
           const midFace = [(leftEye[0] + rightEye[0]) / 2, leftEye[1]];
-          setEyePoints([leftEye, rightEye, midFace]);
 
           const leftEyeCenter = [
             (leftEyePoint[0].x + leftEyePoint[3].x) / 2,
@@ -81,7 +73,6 @@ function useFaceDetection() {
             (rightEyePoint[0].x + rightEyePoint[3].x) / 2,
             (rightEyePoint[0].y + rightEyePoint[3].y) / 2,
           ];
-          setEyeCenterPoints([leftEyeCenter, rightEyeCenter]);
 
           const innerPoints = detections[0].landmarks
             .getMouth()
@@ -115,7 +106,15 @@ function useFaceDetection() {
           const selectedPoints = adjustedPoints.filter(
             (_, idx) => idx !== 3 && idx !== 5 && idx !== 11 && idx !== 13
           );
-          setMouthPoints(selectedPoints);
+
+          setGlobalPatient((prevPatient) => ({
+            ...prevPatient,
+            facialPoints: {
+              mouthPoints: selectedPoints,
+              eyePoints: [leftEye, rightEye, midFace],
+              eyeCenterPoints: [leftEyeCenter, rightEyeCenter],
+            },
+          }));
         }
 
         setProcessingComplete(true);
@@ -126,18 +125,11 @@ function useFaceDetection() {
       };
     }
 
-
-    detectFaces(); 
-  }, [modelsLoaded, globalFaceImage]);
+    detectFaces();
+  }, [modelsLoaded, globalPatient.docs.faceImage]);
 
   return {
     stageDimensions,
-    mouthPoints,
-    setMouthPoints,
-    eyePoints,
-    setEyePoints,
-    eyeCenterPoints,
-    setEyeCenterPoints,
     processingComplete,
   };
 }
