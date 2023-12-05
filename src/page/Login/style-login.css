@@ -1,0 +1,69 @@
+.container-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #242930;
+  padding-top: 20px;
+  min-height: 100vh;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center right;
+}
+
+.content-login {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.infos-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.infos-login > span {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background: #FFFFFF4D;
+  padding: 60px;
+}
+
+.input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: white;
+  gap: 10px;
+  padding: 15px;
+}
+.input > input {
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.input > svg {
+  opacity: 50%;
+}
+
+.button-enter {
+  background: #B59B5B;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 20px 10px;
+  border-radius: 8px;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+.logo {
+  width: 200px;
+}
