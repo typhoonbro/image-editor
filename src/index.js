@@ -1,20 +1,19 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
-import { FaceImageProvider } from "./context/faceImage";
-import { MouthImageProvider } from "./context/mouthImage";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
+import { PatientProvider } from "./context/patients";
+import { LoginProvider } from "./context/isLogin";
 
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <FaceImageProvider>
-      <MouthImageProvider>
+    <LoginProvider>
+      <PatientProvider>
         <App />
-      </MouthImageProvider>
-    </FaceImageProvider>
+      </PatientProvider>
+    </LoginProvider>
   </React.StrictMode>
 );
 
