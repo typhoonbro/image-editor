@@ -1,0 +1,81 @@
+.MuiDrawer-paper.MuiPaper-root {
+  background-color: rgba(0, 0, 0, 0.8);
+  overflow: visible;
+}
+.drawerPaper {
+  width: 88px;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.menuText {
+  font-weight: bold;
+  color: white !important;
+}
+
+.whiteIconButton {
+  color: white !important;
+}
+
+.whiteIconButton img {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+.imageContainer {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  width: calc(100% - 100px);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: -1;
+}
+
+.imageContainer img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.opacityButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: width 0.3s;
+}
+
+.opacityButton.expanded {
+  width: 250px;
+}
+
+.opacityBar {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 200px;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  display: none;
+  z-index: 1000;
+}
+
+.opacityButton.expanded .opacityBar {
+  display: block;
+}
+
+.opacitySlider {
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  background-color: #ccc;
+  cursor: pointer;
+}
