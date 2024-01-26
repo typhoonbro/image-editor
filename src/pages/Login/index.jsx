@@ -3,7 +3,7 @@ import useIsLogin from "../../context/isLogin";
 import "./style-login.css";
 import { LockOutlined, MailOutline } from "@mui/icons-material";
 import { Logo_SSAA } from "../../static";
-import { login_img_1 } from "../../static/images/";
+import { login_img_1 } from "../../static/images";
 
 const Login = () => {
   const [isLogin, setIsLogin] = useIsLogin();

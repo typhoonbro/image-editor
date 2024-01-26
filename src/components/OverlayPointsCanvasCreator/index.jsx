@@ -5,7 +5,7 @@ import ZoomableCanvas from "../ZoomableCanvas";
 
 
 function transformImage(raster, transformation) {
-  const { translateX, translateY, scale, rotation } = transformation;
+  const { translateX, translateY, scale, rotation, verticalScale, horizontalScale } = transformation;
 
   if (translateX || translateY) {
     raster.translate(new paper.Point(translateX, translateY));
@@ -17,6 +17,10 @@ function transformImage(raster, transformation) {
 
   if (rotation) {
     raster.rotate(rotation);
+  }
+
+  if (verticalScale || horizontalScale) {
+    raster.scale(horizontalScale , verticalScale);
   }
 }
 
@@ -47,6 +51,7 @@ function OverlayPointsCanvasCreator({
       images.forEach((image, index) => {
         const raster = new paper.Raster(image);
         const imageLayer = new paper.Layer();
+        imageLayer.applyMatrix = false; // Important!
         proj.current.addLayer(imageLayer);
         imageLayer.addChild(raster);
 
@@ -58,6 +63,7 @@ function OverlayPointsCanvasCreator({
         const imageHeight = raster.height;
         const xPos = (canvasWidth - imageWidth) / 2;
         const yPos = (canvasHeight - imageHeight) / 2;
+        
 
         raster.position = new paper.Point(
           xPos + imageWidth / 2,

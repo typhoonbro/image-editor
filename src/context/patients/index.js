@@ -15,6 +15,10 @@ const initialState = [
       eyeCenterPoints: [],
     },
 
+    maskPosition: {
+      mouthPoints: [],
+    },
+
     teeth: {
       PM2D: { x: "", y: "", width: "", height: " " },
       PM2E: { x: "", y: "", width: "", height: " " },
