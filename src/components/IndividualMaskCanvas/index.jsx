@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import * as paper from "paper";
 import MovableCanvas from "../MovableCanvas";
 import ZoomableCanvas from "../ZoomableCanvas";
+import { Button } from "@mui/material";
 
 
 function transformImage(raster, transformation) {
@@ -32,10 +33,10 @@ function transformImage(raster, transformation) {
     let bottomX = raster.matrix._owner.bounds.bottomCenter.x;
     let bottomY = raster.matrix._owner.bounds.bottomCenter.y;
     // let bottom = raster.Rectangle().bottomCenter;
-    console.log(topX);
-    console.log(topY);
-    console.log(bottomX);
-    console.log(bottomY);
+    // console.log(topX);
+    // console.log(topY);
+    // console.log(bottomX);
+    // console.log(bottomY);
   }
 }
 
@@ -113,11 +114,13 @@ function IndividualMaskCanvasCreator({
         } else if (mouthPoints.length < 2) {
           onMouthPointAdd({ x: event.point.x, y: event.point.y });
         }
-        
+        if (mouthPoints.length >= 2) {
+          setShowSingleMask(true);
+        };
       });
       
       pointsLayer.current.bringToFront();
-      // setShowSingleMask(true);
+      
     }
 
     return () => {
@@ -128,27 +131,37 @@ function IndividualMaskCanvasCreator({
     };
   }, [dimensions, images, transformations]);
   useEffect(() => {
-    // proj.current = new paper.Project(canvasRef.current);
-    //   proj.current.clear();
+    // const rect = canvasRef.current.getBoundingClientRect();
+    const posX = dimensions.width / 2;
+    const posY = dimensions.height / 2; 
+    console.log(posX, posY);
+    maskLayer.current = new paper.Layer();
+    proj.current.addLayer(maskLayer.current);
+    var path = new paper.Path();
+    const point = new paper.Point(posX, posY);
+    path.strokeColor = 'black';
+    const size = new paper.Size(500, 550);
+    
+    const rec = new paper.Shape.Rectangle(point, size) 
+    // path.add(rec);
 
-     // Create a new layer
-maskLayer.current = new paper.Layer();
-proj.current.addLayer(pointsLayer.current);
-var path = new paper.Path();
-path.strokeColor = 'black';
-path.add(new paper.Point(30, 75)); 
-path.add(new paper.Point(30, 25)); 
-path.add(new paper.Point(80, 25));
-path.add(new paper.Point(80, 75));
-path.closed = true;
+    //TODO put this list in a different file to call it as a single tooth default points
+    path.add(new paper.Point(30, 75)); 
+    path.add(new paper.Point(30, 25)); 
+    path.add(new paper.Point(80, 25));
+    path.add(new paper.Point(80, 75));
+    path.add(new paper.Point(75, 105));
+    path.add(new paper.Point(45, 105));
 
-// Select the path, so we can see its handles:
-path.fullySelected = true;
-// path.position.x 
-// Add the path to the layer
-maskLayer.current.addChild(path);
- 
-  },[showSingleMask, mouthPoints])
+    path.closed = true;
+
+    // Select the path, so we can see its handles:
+    path.fullySelected = false;
+    path.smooth();
+    // Add the path to the layer
+    maskLayer.current.addChild(path);
+    console.log(paper.projects)
+  },[showSingleMask])
   useEffect(() => {
     console.log("Render points", facePoints, mouthPoints);
 
@@ -180,10 +193,13 @@ maskLayer.current.addChild(path);
 
 
   return (
+    <>
+    <Button onClick={()=>{setShowSingleMask(!showSingleMask)}}>Mascara</Button>
     <MovableCanvas canvasRef={canvasRef}>
       <canvas ref={canvasRef} {...dimensions} />
       <ZoomableCanvas canvasRef={canvasRef} />
     </MovableCanvas>
+    </>
   );
 }
 
