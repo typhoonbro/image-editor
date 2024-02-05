@@ -9,6 +9,7 @@ import CheckSharpIcon from "@mui/icons-material/CheckSharp";
 import { ArrowUpward, ArrowBack } from "@mui/icons-material";
 import { useGlobalPatient } from "../../context/patients";
 import MaskCanvasCreator from "../../components/MaskCanvas";
+// import OverlayPointsCanvasCreator from "../../components/OverlayPointsCanvasCreator";
 import {
   computeTransformation,
   transformPoint,
@@ -17,12 +18,13 @@ import { useMouthContour } from "../../hooks/useMouthContour";
 import fullMask from "../../static/images/fullMask.svg"
 import { Point } from "paper/dist/paper-core";
 import * as paper from 'paper';
+import IndividualMaskCanvasCreator from "../../components/IndividualMaskCanvas";
 
 function ImageProcessingPage() {
-  const [globalPatient] = useGlobalPatient();
+  const [globalPatient, setGlobalPatient] = useGlobalPatient();
 
-  const [facePoints, setFacePoints] = useState([globalPatient.facialPoints.mouthPoints]);
-  const [mouthPoints, setMouthPoints] = useState([globalPatient.maskPosition.facePoints]);
+  const [facePoints, setFacePoints] = useState([]);
+  const [mouthPoints, setMouthPoints] = useState([]);
   
   const [showImage, setShowImage] = useState("face");
   const [rotationExpanded, setRotationExpanded] = useState(false);
@@ -31,13 +33,15 @@ function ImageProcessingPage() {
   const [scaleExpanded, setScaleExpanded] = useState(false);
   const [verticalScaleExpanded, setVerticalScaleExpanded] = useState(false);
   const [horizontalScaleExpanded, setHorizontalScaleExpanded] = useState(false);
-
+  const [smileAlignmentExpanded, setSmileAlignmentExpanded] = useState(false);
+  
   const [initialVerticalValue, setInitialVerticalValue] = useState(0);
   const [initialHorizontalValue, setInitialHorizontalValue] = useState(0);
   const [initialRotationValue, setInitialRotationValue] = useState(0);
   const [initialScaleValue, setInitialScaleValue] = useState(1);
   const [initialVerticalScaleValue, setInitialVerticalScaleValue] = useState(1);
   const [initialHorizontalScaleValue, setInitialHorizontalScaleValue] = useState(1);
+  const [initialSmileAlignmentValue, setInitialSmileAlignmentValue] = useState(1);
 
   const navigate = useNavigate();
 
@@ -72,41 +76,7 @@ function ImageProcessingPage() {
     borderRadius: "5px",
     width: "250px",
   };
-  // function createPaths() {
-  //   var radiusDelta = maskOutlineValues.maxRadius - maskOutlineValues.minRadius;
-  //   var pointsDelta = maskOutlineValues.maxPoints - maskOutlineValues.minPoints;
-  //   for (var i = 0; i < maskOutlineValues.paths; i++) {
-  //     // var radius = maskOutlineValues.minRadius + Math.random() * radiusDelta;
-  //     // var points = maskOutlineValues.minPoints + Math.floor(Math.random() * pointsDelta);
-  //     var path = createBlob((dimensions.width / 2), 1, 4);
-  //     //create a blob based on the image
-  //     var hue = Math.random() * 360;
-  //     path.fillColor = { hue: hue, saturation: 1 };
-  //     path.strokeColor = 'black';
-  //   };
-  // }
-  // function createBlob(center, maxRadius, points) {
-  //   var path = new Path();
-  //   path.closed = true;
-  //   new Point({
-  //     length: 10,
-  //     angle: 0
-  //   });
-  //   new Point({
-  //     length: 10,
-  //     angle: 90
-  //   });
-  //   new Point({
-  //     length: 10,
-  //     angle: 180
-  //   });
-  //   new Point({
-  //     length: 10,
-  //     angle: 270
-  //   });
-    
-  //   return path;
-  // }
+
   useEffect(() => {
     const handleStorageChange = (e) => {
       if (e.key === "transformationMouth") {
@@ -128,29 +98,29 @@ function ImageProcessingPage() {
     );
   }, [transformations]);
 
-  // useEffect(() => {
-  //   if (facePoints.length === 2 && showImage === "face") {
-  //     setShowImage("mouth");
-  //   }
-  //   if (facePoints.length === 2 && mouthPoints.length === 2) {
-  //     setShowImage("completed");
-  //     // createPaths();
-  //   }
-  // }, [facePoints, mouthPoints, showImage]);
-
+  useEffect(() => {
+    if (facePoints.length === 2 && showImage === "face") {
+      setShowImage("mouth");
+    }
+    if (facePoints.length === 2 && mouthPoints.length === 2) {
+      setShowImage("completed");
+    }
+  }, [facePoints, mouthPoints, showImage]);
   useEffect(() => {
     let tempImages = [];
-    
+    if (showImage === "face" || showImage === "completed") {
       tempImages.push(globalPatient.docs.faceImage);
-      // tempImages.push(globalPatient.docs.mounthImage);
+    }
+    if (showImage === "mouth" || showImage === "completed") {
       tempImages.push(fullMask);
-  
+
+    }
     setImagesToRender(tempImages);
   }, [showImage, globalPatient.docs.faceImage, fullMask]);
 
   useEffect(() => {
     console.log(facePoints);
-    
+    if (showImage === "completed") {
     // TODO use mouthPoints from global patient (maskPosition)
     
       const allPoints = [...facePoints, ...mouthPoints];
@@ -177,7 +147,7 @@ function ImageProcessingPage() {
       }));
       setInitialVerticalValue((prev) => prev - translateYCalc + 645);
       setInitialScaleValue((prev) => prev * scale);
-      console.log(mouthPoints);
+    }
   }, [
     showImage,
     facePoints,
@@ -275,95 +245,6 @@ function ImageProcessingPage() {
       });
     }
   }
-  // var values = {
-  //   paths: 50,
-  //   minPoints: 5,
-  //   maxPoints: 15,
-  //   minRadius: 30,
-  //   maxRadius: 90
-  // };
-  
-  // var hitOptions = {
-  //   segments: true,
-  //   stroke: true,
-  //   fill: true,
-  //   tolerance: 5
-  // };
-  
-  // createPaths();
-  
-  // function createPaths() {
-  //   var radiusDelta = values.maxRadius - values.minRadius;
-  //   var pointsDelta = values.maxPoints - values.minPoints;
-  //   for (var i = 0; i < values.paths; i++) {
-  //     var radius = values.minRadius + Math.random() * radiusDelta;
-  //     var points = values.minPoints + Math.floor(Math.random() * pointsDelta);
-  //     var path = createBlob(50, radius, points);
-  //     var lightness = (Math.random() - 0.5) * 0.4 + 0.4;
-  //     var hue = Math.random() * 360;
-  //     path.fillColor = { hue: hue, saturation: 1, lightness: lightness };
-  //     path.strokeColor = 'black';
-  //   };
-  // }
-  
-  // function createBlob(center, maxRadius, points) {
-  //   var path = new paper.Path();
-  //   path.closed = true;
-  //   for (var i = 0; i < points; i++) {
-  //     var delta = new Point({
-  //       length: (maxRadius * 0.5) + (Math.random() * maxRadius * 0.5),
-  //       angle: (360 / points) * i
-  //     });
-  //     path.add(center + delta);
-  //   }
-  //   path.smooth();
-  //   return path;
-  // }
-  
-  // var segment, path;
-  // var movePath = false;
-  // function onMouseDown(event) {
-  //   segment = path = null;
-  //   var hitResult = project.hitTest(event.point, hitOptions);
-  //   if (!hitResult)
-  //     return;
-  
-  //   if (event.modifiers.shift) {
-  //     if (hitResult.type == 'segment') {
-  //       hitResult.segment.remove();
-  //     };
-  //     return;
-  //   }
-  
-  //   if (hitResult) {
-  //     path = hitResult.item;
-  //     if (hitResult.type == 'segment') {
-  //       segment = hitResult.segment;
-  //     } else if (hitResult.type == 'stroke') {
-  //       var location = hitResult.location;
-  //       segment = path.insert(location.index + 1, event.point);
-  //       path.smooth();
-  //     }
-  //   }
-  //   movePath = hitResult.type == 'fill';
-  //   if (movePath)
-  //     project.activeLayer.addChild(hitResult.item);
-  // }
-  
-  // function onMouseMove(event) {
-  //   project.activeLayer.selected = false;
-  //   if (event.item)
-  //     event.item.selected = true;
-  // }
-  
-  // function onMouseDrag(event) {
-  //   if (segment) {
-  //     segment.point += event.delta;
-  //     path.smooth();
-  //   } else if (path) {
-  //     path.position += event.delta;
-  //   }
-  // }
   return (
     <Box display="flex" flexDirection="column" position="relative">
       <Box
@@ -514,12 +395,38 @@ function ImageProcessingPage() {
               </Box>
             )}
           </IconButton>
+          <IconButton
+            onClick={() => setSmileAlignmentExpanded(!smileAlignmentExpanded)}
+            color="primary"
+            aria-expanded={smileAlignmentExpanded}
+          >
+            <ArrowBack />
+            {smileAlignmentExpanded && (
+              <Box style={sliderStyle}>
+                <Slider
+                  value={transformations.alignment}
+                  onChange={handleSmileAlignmentChange}
+                  min={initialSmileAlignmentValue * 0.30}
+                  max={initialSmileAlignmentValue * 2}
+                  step={0.000000001}
+                  valueLabelDisplay="auto"
+                />
+              </Box>
+            )}
+          </IconButton>
         </Box>
         <Box flex="1" position="relative">
           <Box flex="1" position="relative" style={{ zIndex: 1 }}>
-            <MaskCanvasCreator
+            <IndividualMaskCanvasCreator
               images={imagesToRender}
               dimensions={dimensions}
+              onFacePointAdd={(point) => 
+                setFacePoints((prev) => [...prev, point])
+              }
+              onMouthPointAdd={(point) =>
+                setMouthPoints((prev) => [...prev, point])
+                
+              }
               facePoints={facePoints}
               mouthPoints={mouthPoints}
               transformations={transformations}

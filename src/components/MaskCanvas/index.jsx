@@ -25,13 +25,25 @@ function transformImage(raster, transformation) {
 
   if (alignment) {
     // TODO paperjs function to change smile alignment
+    // topCenter value and bottomCenter * newValue
+    // get topCenter and bottomCenter and * by the new value
+    let topX = raster.matrix._owner.bounds.topCenter.x;
+    let topY = raster.matrix._owner.bounds.topCenter.y;
+    let bottomX = raster.matrix._owner.bounds.bottomCenter.x;
+    let bottomY = raster.matrix._owner.bounds.bottomCenter.y;
+    // let bottom = raster.Rectangle().bottomCenter;
+    console.log(topX);
+    console.log(topY);
+    console.log(bottomX);
+    console.log(bottomY);
   }
 }
 
 function MaskCanvasCreator({
   dimensions,
   images,
-  onImagePositionChange,
+  onFacePointAdd,
+  onMouthPointAdd,
   facePoints,
   mouthPoints,
   transformations,
@@ -73,30 +85,28 @@ function MaskCanvasCreator({
         );
         
         if (index === 1 ) {
-          // transformImage(raster, transformations);
-          // raster.opacity = transformations.opacity;
-
+          transformImage(raster, transformations);
+          raster.opacity = transformations.opacity;
           // TODO change to global patient mouth or face points
-          raster.position = facePoints;
-
+          // raster.position = facePoints;
         }
       });
 
-      // proj.current.view.on("click", function (event) {
-      //   if (event.event.button !== 0) return;
+      proj.current.view.on("click", function (event) {
+        if (event.event.button !== 0) return;
 
-      //   const rect = canvasRef.current.getBoundingClientRect();
-      //   const x = event.clientX - rect.left;
-      //   const y = event.clientY - rect.top;
+        const rect = canvasRef.current.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
 
-      //   if (facePoints.length >= 2 && mouthPoints.length >= 2) return;
+        if (facePoints.length >= 2 && mouthPoints.length >= 2) return;
 
-      //   if (facePoints.length < 2) {
-      //     onFacePointAdd({ x: event.point.x, y: event.point.y });
-      //   } else if (mouthPoints.length < 2) {
-      //     onMouthPointAdd({ x: event.point.x, y: event.point.y });
-      //   }
-      // });
+        if (facePoints.length < 2) {
+          onFacePointAdd({ x: event.point.x, y: event.point.y });
+        } else if (mouthPoints.length < 2) {
+          onMouthPointAdd({ x: event.point.x, y: event.point.y });
+        }
+      });
 
       pointsLayer.current.bringToFront();
     }
