@@ -74,7 +74,7 @@ function IndividualMaskCanvasCreator({
 
       pointsLayer.current = new paper.Layer();
       proj.current.addLayer(pointsLayer.current);
-      // just render both images considering the existing position math
+      
       images.forEach((image, index) => {
         const raster = new paper.Raster(image);
         const imageLayer = new paper.Layer();
@@ -100,9 +100,6 @@ function IndividualMaskCanvasCreator({
         if (index === 1 ) {
           transformImage(raster, transformations);
           raster.opacity = transformations.opacity;
-          // TODO change to global patient mouth or face points
-          // raster.position = facePoints;
-          
         }
       });
 
@@ -115,7 +112,6 @@ function IndividualMaskCanvasCreator({
         console.log(event.point.x, event.point.y)
         if (facePoints.length >= 2 && mouthPoints.length >= 2) {
           return
-          // setShowSingleMask(true);
         };
 
         if (facePoints.length < 2) {
@@ -123,10 +119,6 @@ function IndividualMaskCanvasCreator({
         } else if (mouthPoints.length < 2) {
           onMouthPointAdd({ x: event.point.x, y: event.point.y });
         }
-        if (mouthPoints.length >= 2) {
-          setShowSingleMask(true);
-        };
-        
       });
       
       pointsLayer.current.bringToFront();
@@ -141,18 +133,11 @@ function IndividualMaskCanvasCreator({
     };
   }, [dimensions, images, transformations]);
   useEffect(() => {
-    // const rect = canvasRef.current.getBoundingClientRect();
     const posX = dimensions.width / 2;
     const posY = dimensions.height / 2; 
     console.log(posX, posY);
     maskLayer.current = new paper.Layer();
     
-
-    // const point = new paper.Point(posX, posY);
-    // const size = new paper.Size(500, 550);
-    // const rec = new paper.Shape.Rectangle(point, size) 
-    // path.add(rec);
-
     //Dente PM2E
     var PM2E = new paper.Path();
     pm2eMaskCoordinates.forEach(point => {  
@@ -163,7 +148,7 @@ function IndividualMaskCanvasCreator({
       PM2E.add(new paper.Point(point.x, point.y)); 
       PM2E.fullySelected = false;
       PM2E.smooth();
-    maskLayer.current.addChild(PM2E);
+      maskLayer.current.addChild(PM2E);
     });
 
     //Dente PM1E
@@ -173,11 +158,10 @@ function IndividualMaskCanvasCreator({
       PM1E.strokeColor = 'black';
       PM1E.fillColor = '#ebe4e480';
       PM1E.closed = true;
-      
       PM1E.add(new paper.Point(point.x, point.y)); 
       PM1E.fullySelected = false;
       PM1E.smooth();
-    maskLayer.current.addChild(PM1E);
+      maskLayer.current.addChild(PM1E);
     });
 
     //Dente ICE
@@ -187,11 +171,10 @@ function IndividualMaskCanvasCreator({
       ICE.strokeColor = 'black';
       ICE.fillColor = '#ebe4e480';
       ICE.closed = true;
-      
       ICE.add(new paper.Point(point.x, point.y)); 
       ICE.fullySelected = false;
       ICE.smooth();
-    maskLayer.current.addChild(ICE);
+      maskLayer.current.addChild(ICE);
     });
 
     //Dente ILE
@@ -201,11 +184,10 @@ function IndividualMaskCanvasCreator({
       ILE.strokeColor = 'black';
       ILE.fillColor = '#ebe4e480';
       ILE.closed = true;
-      
       ILE.add(new paper.Point(point.x, point.y)); 
       ILE.fullySelected = false;
       ILE.smooth();
-    maskLayer.current.addChild(ILE);
+      maskLayer.current.addChild(ILE);
     });
     
     //Dente CE
@@ -215,11 +197,10 @@ function IndividualMaskCanvasCreator({
       CE.strokeColor = 'black';
       CE.fillColor = '#ebe4e480';
       CE.closed = true;
-      
       CE.add(new paper.Point(point.x, point.y)); 
       CE.fullySelected = false;
       CE.smooth();
-    maskLayer.current.addChild(CE);
+      maskLayer.current.addChild(CE);
     });
 
 
@@ -230,11 +211,10 @@ function IndividualMaskCanvasCreator({
       CD.strokeColor = 'black';
       CD.fillColor = '#ebe4e480';
       CD.closed = true;
-      
       CD.add(new paper.Point(point.x, point.y)); 
       CD.fullySelected = false;
       CD.smooth();
-    maskLayer.current.addChild(CD);
+      maskLayer.current.addChild(CD);
     });
 
     //Dente ILD
